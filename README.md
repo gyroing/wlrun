@@ -98,6 +98,7 @@ cargo build --release
 ### Standard Run
 
 ```bash
+./target/release/wlrun
 ```
 
 ### Termux Run
@@ -106,7 +107,68 @@ cargo build --release
 ./run-termux.sh
 ```
 
----
+## Help (`--help`)
+
+```text
+wlrun v0.2.1 — GYROING Wayland Text Graphic Buffer (@gyroing : github)
+
+USAGE:
+wlrun [OPTIONS]                       Open built-in fuzzel-style App Drawer
+wlrun [OPTIONS] [--] <COMMAND> [ARGS...]
+
+RENDER OPTIONS:
+-r, --render <octant|sextant|braille> Sub-pixel glyph format (default: octant)
+octant  = 2x4 subpixels (Unicode 16, 256 states)
+sextant = 2x3 subpixels (Unicode 13, 64 states)
+braille = 2x4 subpixels (Unicode Braille, 256 states)
+-c, --color <24bit|256|16|mono> Terminal color backend (default: auto-detect)
+mono = 1-bit C99 octant1bit algorithm (CLAHE + strokes)
+--exact                    Use exhaustive optimal clustering (127/31 partitions)
+--scale <1|2>              Logical Wayland scale factor (default: 1)
+--nosplash, --no-splash    Skip the GYROING ASCII startup splash screen
+
+INPUT & LANGUAGE OPTIONS:
+-l, --lang <fa|ar>             Optional second keyboard language (default: English only)
+When set, toggle English <-> Second Language with:
+Alt+Shift (CSI u), Alt+Space, Alt+\, or Ctrl+Space
+Direct UTF-8 input (phone/host keyboard) always works.
+--hold-ms <MS>             Key hold duration for terminal games (default: 65)
+--timezone <ZONE>          Set timezone (e.g. Asia/Tehran) for drawer & apps
+--calendar <TYPE>          Drawer calendar: gregorian, shamsi, or ghamari
+
+BACKEND & DIAGNOSTIC OPTIONS:
+--x11                      Force app to use X11/XWayland backend
+--no-xwayland              Do not launch Xwayland automatically
+--log <FILE>               Save target app stderr to FILE (default: /tmp/wlrun-<pid>.log)
+-applist, --applist        List graphical apps with icons and exit
+-h, --help                     Show this comprehensive help message
+-V, --version                  Show version information
+
+RUNTIME HOTKEYS:
+Alt+Shift+A                    Toggle App Drawer overlay (fuzzel-style)
+Alt+Shift+N / P                Cycle Next / Previous open window
+Alt+Shift+W                    Close active window
+Alt+Shift+Q  or  Ctrl+]        Open Exit dialog (Confirm / Cancel / Reboot / Power Off)
+Alt+Shift+L / Ctrl+Space       Switch English <-> Second Language (if --lang is set)
+Alt+Shift+C / X / V            Copy / Cut / Paste
+Alt+Shift+R                    Synthetic Right-Click at cursor
+
+ENVIRONMENT VARIABLES:
+WLRUN_RENDER=octant|sextant|braille  Default render format
+WLRUN_COLOR=24bit|256|16|mono  Default color mode
+WLRUN_EXACT=1                  Enable exact clustering by default
+WLRUN_HOLD_MS=65               Default game key hold duration in ms
+WLRUN_TIMEZONE=Asia/Tehran     Default timezone
+WLRUN_CALENDAR=shamsi          Default drawer calendar (gregorian|shamsi|ghamari)
+
+EXAMPLES:
+wlrun chocolate-doom -iwad ~/doom1.wad
+wlrun --render sextant --color 256 chocolate-doom -iwad ~/doom1.wad
+wlrun --color mono --lang fa firefox
+wlrun --lang fa foot
+wlrun --x11 xterm
+```
+
 
 ## License
 
