@@ -53,9 +53,6 @@ Desktop graphical stacks typically couple Wayland clients to full display server
 - `LICENSE` — Project license (`CC BY 4.0`).
 
 Local/untracked paths kept outside Git via `.gitignore`:
-- `target/` — Cargo build outputs.
-- `anland/` — Local Wayland shim/compositor directory.
-- `build.sh` — Local build helper script.
 
 ---
 
@@ -101,7 +98,6 @@ cargo build --release
 ### Standard Run
 
 ```bash
-./target/release/wlrun
 ```
 
 ### Termux Run
